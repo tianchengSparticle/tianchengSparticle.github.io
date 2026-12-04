@@ -18,7 +18,6 @@
       --button-hover: #3b5834;
       --button-text: #fff;
       --art: #e5eadb;
-      --art-line: #718a62;
       --selection: #d2dfbf;
     }
 
@@ -33,7 +32,6 @@
         --button-hover: #d9edc5;
         --button-text: #1c2818;
         --art: #252f22;
-        --art-line: #7f9b6f;
         --selection: #3d5333;
       }
     }
@@ -113,7 +111,9 @@
 
     .github:hover { background: var(--button-hover); }
 
-    .github:focus-visible {
+    .github:focus-visible,
+    .brand-card a:focus-visible,
+    .products a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 4px;
     }
@@ -126,10 +126,7 @@
       transform: rotate(45deg);
     }
 
-    .orbit {
-      position: relative;
-      overflow: hidden;
-      isolation: isolate;
+    .brand-card {
       aspect-ratio: 1.2;
       display: grid;
       place-items: center;
@@ -137,25 +134,16 @@
       background: var(--art);
     }
 
-    .orbit span {
-      grid-area: 1 / 1;
-      inline-size: 71%;
-      aspect-ratio: 2.45;
-      border: 1px solid var(--art-line);
-      border-radius: 50%;
-      transform: rotate(var(--angle));
+    .brand-card a { inline-size: 70%; }
+
+    .brand-card img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
     }
 
-    .orbit::after {
-      content: "";
-      grid-area: 1 / 1;
-      inline-size: clamp(.55rem, 1.4vw, .85rem);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .skills {
+    .skills,
+    .products {
       display: grid;
       grid-template-columns: minmax(7rem, .45fr) 1fr;
       align-items: baseline;
@@ -169,19 +157,51 @@
       font-weight: 700;
     }
 
+    .skills ul,
+    .products ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
     .skills ul {
       display: flex;
       flex-wrap: wrap;
       gap: .55rem .65rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
     }
 
     .skills li {
       padding: .2rem .75rem;
       border: 1px solid var(--line);
       border-radius: 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .products { margin-block-start: 1.4rem; }
+
+    .products ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .65rem;
+    }
+
+    .products a {
+      display: block;
+      block-size: 100%;
+      padding: .65rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .products a:hover { background: var(--art); }
+
+    .products a:hover strong { text-decoration: underline; }
+
+    .products p {
+      margin-block-start: .2rem;
       color: var(--muted);
       font-size: .9rem;
     }
@@ -196,14 +216,14 @@
     @media (max-width: 42rem) {
       .hero { grid-template-columns: minmax(0, 1fr); }
 
-      .orbit {
+      .brand-card {
         max-inline-size: 28rem;
         aspect-ratio: 1.65;
       }
 
-      .orbit span { inline-size: 55%; }
-
-      .skills { grid-template-columns: minmax(0, 1fr); }
+      .skills,
+      .products,
+      .products ul { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -218,10 +238,13 @@
             访问 GitHub <span class="arrow" aria-hidden="true"></span>
           </a>
         </div>
-        <div class="orbit" aria-hidden="true">
-          <span style="--angle: -48deg"></span>
-          <span style="--angle: 0deg"></span>
-          <span style="--angle: 48deg"></span>
+        <div class="brand-card">
+          <a href="https://www.sparticle.com/" target="_blank" rel="noopener">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/sparticle-logo-white.png" width="361" height="80">
+              <img src="assets/sparticle-logo.png" alt="Sparticle" width="901" height="200">
+            </picture>
+          </a>
         </div>
       </section>
 
@@ -233,6 +256,48 @@
           <li>LLM 应用</li>
           <li>Python</li>
           <li>TypeScript</li>
+        </ul>
+      </section>
+
+      <section class="products" aria-labelledby="products">
+        <h2 id="products">Sparticle 产品</h2>
+        <ul role="list">
+          <li>
+            <a href="https://gbase.ai/" target="_blank" rel="noopener">
+              <strong>GBase</strong>
+              <p>企业级 AI Agent 平台，包含 GBase Knowledge、GBase Support、GBase OnPrem。</p>
+            </a>
+          </li>
+          <li>
+            <a href="https://gbase.ai/" target="_blank" rel="noopener">
+              <strong>GBase Support</strong>
+              <p>用自家知识库搭建多语言 AI 客服机器人。</p>
+            </a>
+          </li>
+          <li>
+            <a href="https://felo.ai/" target="_blank" rel="noopener">
+              <strong>Felo 搜索</strong>
+              <p>多语言 AI 搜索与创作平台。</p>
+            </a>
+          </li>
+          <li>
+            <a href="https://felo.me/ja/translator" target="_blank" rel="noopener">
+              <strong>Felo 瞬訳</strong>
+              <p>实时语音同传翻译 App。</p>
+            </a>
+          </li>
+          <li>
+            <a href="https://subtitles.felo.me/" target="_blank" rel="noopener">
+              <strong>Felo 字幕</strong>
+              <p>实时转写与多语言字幕工具。</p>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.sparticle.com/" target="_blank" rel="noopener">
+              <strong>Sparticle 官网</strong>
+              <p>了解 Sparticle 及旗下产品。</p>
+            </a>
+          </li>
         </ul>
       </section>
     </main>
