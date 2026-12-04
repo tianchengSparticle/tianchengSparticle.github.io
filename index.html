@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="黎天成的个人主页。在东京 Sparticle 株式会社开发 AI Agent。">
+  <title>黎天成 · Li Tiancheng</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f6f5ef;
+      --text: #20251e;
+      --muted: #50594b;
+      --line: #c9cfc0;
+      --accent: #35542e;
+      --button: #294424;
+      --button-hover: #3b5834;
+      --button-text: #fff;
+      --art: #e5eadb;
+      --art-line: #718a62;
+      --selection: #d2dfbf;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #181d17;
+        --text: #edf1e6;
+        --muted: #b5c1ad;
+        --line: #414d3c;
+        --accent: #bbd79e;
+        --button: #c9e2af;
+        --button-hover: #d9edc5;
+        --button-text: #1c2818;
+        --art: #252f22;
+        --art-line: #7f9b6f;
+        --selection: #3d5333;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      min-block-size: 100vh;
+      min-block-size: 100svh;
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+
+    ::selection { background: var(--selection); color: var(--text); }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      min-block-size: inherit;
+      max-inline-size: 72rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.5rem, 6vw, 5rem);
+    }
+
+    main {
+      flex: 1;
+      padding-block: clamp(3rem, 10vh, 7rem) clamp(2.5rem, 7vh, 5rem);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding-block-end: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 700;
+      letter-spacing: .02em;
+      line-height: 1.1;
+    }
+
+    .roman-name {
+      margin-block-start: .65rem;
+      color: var(--accent);
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+    }
+
+    .intro {
+      max-inline-size: 32rem;
+      margin-block-start: 1.4rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+    }
+
+    .github {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      min-block-size: 3rem;
+      margin-block-start: 1.65rem;
+      padding-inline: 1rem;
+      border-radius: .45rem;
+      background: var(--button);
+      color: var(--button-text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .github:hover { background: var(--button-hover); }
+
+    .github:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .arrow {
+      inline-size: .65rem;
+      block-size: .65rem;
+      border-block-start: 2px solid currentColor;
+      border-inline-end: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    .orbit {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      aspect-ratio: 1.2;
+      display: grid;
+      place-items: center;
+      border-radius: 1rem;
+      background: var(--art);
+    }
+
+    .orbit span {
+      grid-area: 1 / 1;
+      inline-size: 71%;
+      aspect-ratio: 2.45;
+      border: 1px solid var(--art-line);
+      border-radius: 50%;
+      transform: rotate(var(--angle));
+    }
+
+    .orbit::after {
+      content: "";
+      grid-area: 1 / 1;
+      inline-size: clamp(.55rem, 1.4vw, .85rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: minmax(7rem, .45fr) 1fr;
+      align-items: baseline;
+      gap: .85rem 1.5rem;
+      padding-block-start: 1.4rem;
+      border-block-start: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .skills ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem .65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      padding: .2rem .75rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer {
+      padding-block: 1.15rem;
+      border-block-start: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .875rem;
+    }
+
+    @media (max-width: 42rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+
+      .orbit {
+        max-inline-size: 28rem;
+        aspect-ratio: 1.65;
+      }
+
+      .orbit span { inline-size: 55%; }
+
+      .skills { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <div>
+          <h1 id="name">黎天成</h1>
+          <p class="roman-name" lang="en">Li Tiancheng</p>
+          <p class="intro">我在东京的 Sparticle 株式会社开发 AI Agent。</p>
+          <a class="github" href="https://github.com/tianchengSparticle">
+            访问 GitHub <span class="arrow" aria-hidden="true"></span>
+          </a>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <span style="--angle: -48deg"></span>
+          <span style="--angle: 0deg"></span>
+          <span style="--angle: 48deg"></span>
+        </div>
+      </section>
+
+      <section class="skills" aria-labelledby="skills">
+        <h2 id="skills">技能与方向</h2>
+        <ul role="list">
+          <li>AI Agent</li>
+          <li>RAG</li>
+          <li>LLM 应用</li>
+          <li>Python</li>
+          <li>TypeScript</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>© 黎天成</footer>
+  </div>
+<script>
+  window.gptbaseConfig = {
+    chatbotId: 'b8ad3698-0a60-47eb-b8eb-d04408292cf4',
+    baseUrl: 'https://admin.gbase.ai',
+    apiBaseUrl: 'https://admin.gbase.ai/api',
+  };
+</script>
+<script
+  src="https://gbase.ai/plugin/plugin.js"
+  id="b8ad3698-0a60-47eb-b8eb-d04408292cf4"
+  defer>
+</script>
+</body>
+</html>
